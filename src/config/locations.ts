@@ -29,7 +29,7 @@ export const locations: Location[] = [
     type: "bookable",
     slug: "skintastic-zapad", // read from the app, 2026-11-11
     name: "skintastic Zapad",
-    address: "Ul. Drage Gervaisa 1, 10000 Zagreb",
+    address: "Ul. Drage Gervaisa 1, 10090 Zagreb",
     hours: { hr: "Pon–Sub 8:00–20:00 · Ned zatvoreno", en: "Mon–Sat 8:00–20:00 · Sun closed", de: "Mo–Sa 8:00–20:00 · So geschlossen" },
     parking: "[PARKIRANJE]",
     openingLabel: "",
