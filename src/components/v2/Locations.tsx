@@ -39,7 +39,12 @@ export function Locations() {
                   <span className="ta" aria-hidden="true">
                     <span className="ta-k">{t(`tile.${location.id}`)}</span>
                     <span className="ta-d">{t(`opening.${location.id}`)}</span>
-                    <span className="ta-n">{location.name}</span>
+                    {/* The brand as a signature (Ivan, 2026-11-29: option B): logo | the studio's own name. */}
+                    <span className="ta-s">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/images/logos/logo-full-dark.svg" alt="" />
+                      <span className="ta-n">{location.name.replace(/^skintastic\s+/i, "")}</span>
+                    </span>
                   </span>
                 ) : (
                   <span>{t.has(`tile.${location.id}`) ? t(`tile.${location.id}`) : location.name}</span>
