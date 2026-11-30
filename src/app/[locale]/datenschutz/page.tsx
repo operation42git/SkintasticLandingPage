@@ -83,10 +83,12 @@ function DatenschutzHR() {
           prosljeđujemo bez vašeg pristanka.
         </p>
 
-        <h3 className="font-semibold text-[#1a1516]">Analitičke svrhe</h3>
+        <h3 className="font-semibold text-[#1a1516]">Analitika i oglasi</h3>
         <p>
-          Podaci se prikupljaju i koriste u analitičke svrhe. Ova obrada podataka provodi se
-          bezlično (vidi informacije o kolačićima u nastavku).
+          Uz vašu privolu koristimo Google Tag Manager, Google Analytics i Google Ads kako bismo
+          razumjeli kako se stranica koristi i mjerili uspješnost oglasa. Ti se alati učitavaju tek
+          nakon što u postavkama kolačića dopustite Analitiku ili Oglase. Bez privole ne šaljemo
+          nikakve podatke Googleu.
         </p>
 
         <h3 className="font-semibold text-[#1a1516]">IT sigurnost</h3>
@@ -104,19 +106,16 @@ function DatenschutzHR() {
           uz pomoć preglednika pohranjuju na vašem uređaju. Ne nanose štetu.
         </p>
         <p>
-          Na ovoj stranici koriste se kolačići sesije koji se generiraju pri posjetu i
-          automatski brišu. Niti u jednom slučaju ne pohranjuju se niti obrađuju osobni podaci.
-        </p>
-        <p>
           Kolačići imaju svrhu učiniti ponudu web stranice korisnički prihvatljivijom. Neki
           kolačići ostaju pohranjeni na vašem uređaju dok ih ne izbrišete. Ako to ne želite, možete
           postaviti preglednik da vas obavještava o postavljanju kolačića i da to dopuštate samo u
           pojedinim slučajevima.
         </p>
         <p>
-          Google Tag Manager i Googleovi kolačići učitavaju se tek nakon što u postavkama kolačića
-          dopustite Analitiku ili Oglase. Svoj izbor možete u svakom trenutku promijeniti putem
-          poveznice „Postavke kolačića” u podnožju stranice.
+          Nužni kolačići pohranjuju samo vaš izbor kolačića. Analitički i oglasni kolačići
+          postavljaju se samo uz vašu privolu i mogu sadržavati internetski identifikator vašeg
+          uređaja. Svoj izbor možete u svakom trenutku promijeniti ili povući putem poveznice
+          „Postavke kolačića” u podnožju stranice.
         </p>
         <CookieTable
           title="Nužni (uvijek aktivni)"
@@ -151,12 +150,21 @@ function DatenschutzHR() {
         </p>
       </Section>
 
+      <Section title="Primatelji">
+        <p>
+          Uz vašu privolu podaci o korištenju stranice prenose se društvu Google Ireland Ltd.
+          (Gordon House, Barrow Street, Dublin 4, Irska). Pritom je moguć prijenos u SAD; Google je
+          certificiran prema okviru EU-SAD za privatnost podataka (Data Privacy Framework).
+        </p>
+      </Section>
+
       <Section title="Pravna osnova">
         <p>
           Na web stranici se podaci obrađuju isključivo na temelju zakonskih propisa (GDPR, ZEK).
           Obrada podataka (rezervacijsko sredstvo) provodi se na temelju čl. 6. st. 1. lit. b)
-          GDPR-a (ispunjenje ugovora). U slučaju korištenja analitičkih alata, obrada se temelji
-          na čl. 6. st. 1. lit. f) GDPR-a (legitimni interes). IT sigurnosne mjere temelje se
+          GDPR-a (ispunjenje ugovora). Analitički i oglasni alati koriste se isključivo na temelju
+          vaše privole (čl. 6. st. 1. lit. a) GDPR-a), koju možete povući u bilo kojem trenutku bez
+          utjecaja na zakonitost obrade prije povlačenja. IT sigurnosne mjere temelje se
           također na čl. 6. st. 1. lit. f) GDPR-a.
         </p>
       </Section>
@@ -224,10 +232,12 @@ function DatenschutzDE() {
           Einwilligung weiter.
         </p>
 
-        <h3 className="font-semibold text-[#1a1516]">Analysezwecke</h3>
+        <h3 className="font-semibold text-[#1a1516]">Analyse und Werbung</h3>
         <p>
-          Daten werden zu Analysezwecken erhoben und verwendet. Diese Datenverarbeitung erfolgt
-          nicht personenbezogen (siehe hierzu nachstehend Informationen zu Cookies).
+          Mit Ihrer Einwilligung verwenden wir Google Tag Manager, Google Analytics und Google Ads,
+          um zu verstehen, wie die Website genutzt wird, und um den Erfolg von Anzeigen zu messen.
+          Diese Dienste werden erst geladen, nachdem Sie in den Cookie-Einstellungen Analyse oder
+          Werbung erlaubt haben. Ohne Einwilligung werden keine Daten an Google übermittelt.
         </p>
 
         <h3 className="font-semibold text-[#1a1516]">IT-Sicherheit</h3>
@@ -247,19 +257,15 @@ function DatenschutzDE() {
           keinen Schaden an.
         </p>
         <p>
-          Auf dieser Seite werden sogenannte Session-Cookies verwendet. Diese werden beim Aufruf
-          der Website generiert und automatisch wieder gelöscht. Es werden dabei keinerlei
-          personenbezogene Daten gespeichert oder verarbeitet.
-        </p>
-        <p>
           Wenn Sie dies nicht wünschen, können Sie Ihren Browser so einrichten, dass er Sie über
           das Setzen von Cookies informiert und Sie dies nur im Einzelfall erlauben. Bei der
           Deaktivierung von Cookies kann die Funktionalität der Website jedoch eingeschränkt sein.
         </p>
         <p>
-          Google Tag Manager und die Cookies von Google werden erst geladen, nachdem Sie in den
-          Cookie-Einstellungen Analyse oder Werbung erlaubt haben. Ihre Wahl können Sie jederzeit
-          über den Link „Cookie-Einstellungen“ in der Fußzeile ändern.
+          Notwendige Cookies speichern nur Ihre Cookie-Auswahl. Analyse- und Werbe-Cookies werden
+          nur mit Ihrer Einwilligung gesetzt und können eine Online-Kennung Ihres Geräts enthalten.
+          Ihre Wahl können Sie jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile
+          ändern oder widerrufen.
         </p>
         <CookieTable
           title="Notwendig (immer aktiv)"
@@ -295,13 +301,22 @@ function DatenschutzDE() {
         </p>
       </Section>
 
+      <Section title="Empfänger">
+        <p>
+          Mit Ihrer Einwilligung werden Daten zur Nutzung der Website an Google Ireland Ltd. (Gordon
+          House, Barrow Street, Dublin 4, Irland) übermittelt. Dabei ist eine Übermittlung in die
+          USA möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert.
+        </p>
+      </Section>
+
       <Section title="Rechtliche Grundlage">
         <p>
           Auf der Website werden Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen
           (DSGVO, TKG 2003) verarbeitet. Die Datenverarbeitung (Buchungstool) erfolgt auf
-          Grundlage des Art. 6 Abs. 1 lit. b) DSGVO (Vertragserfüllungszwecke). Im Falle des
-          Einsatzes von Analysetools erfolgt die Datenverwendung auf Grundlage des Art. 6 Abs. 1
-          lit. f) DSGVO (berechtigtes Interesse). Der Einsatz von IT-Datensicherheitsmaßnahmen
+          Grundlage des Art. 6 Abs. 1 lit. b) DSGVO (Vertragserfüllungszwecke). Analyse- und
+          Werbedienste werden ausschließlich auf Grundlage Ihrer Einwilligung eingesetzt (Art. 6
+          Abs. 1 lit. a) DSGVO), die Sie jederzeit widerrufen können, ohne dass die Rechtmäßigkeit
+          der bis dahin erfolgten Verarbeitung berührt wird. Der Einsatz von IT-Datensicherheitsmaßnahmen
           erfolgt ebenfalls auf Grundlage des Art. 6 Abs. 1 lit. f) DSGVO.
         </p>
       </Section>
