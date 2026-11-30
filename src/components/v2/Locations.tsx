@@ -69,7 +69,7 @@ export function Locations() {
                 <>
                   {hoursFor(location, locale) ? <p className="mut">{hoursFor(location, locale)}</p> : null}
                   <div className="ll">
-                    <BookButton centar={location.slug} className="lnk">
+                    <BookButton placement="locations" centar={location.slug} className="lnk">
                       {t("book")}
                     </BookButton>
                     {maps ? (

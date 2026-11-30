@@ -6,6 +6,8 @@ import { contact } from "@/config/contact";
 import { BookButton } from "@/components/ui/BookButton";
 import { ChatIcon, PhoneIcon } from "./icons";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { track } from "@/components/legal/TagManager";
+import { phoneClick, whatsappClick } from "@/lib/tracking";
 
 /** The anchored sections in page order: the laptop links and the phone strip show the same three. */
 const SECTIONS = [
@@ -98,13 +100,20 @@ export function Header() {
             rel="noopener noreferrer"
             aria-label={t("nav.whatsapp")}
             title={t("nav.whatsappTitle", { phone: contact.phoneDisplay })}
+            onClick={() => track(whatsappClick("header"))}
           >
             <ChatIcon />
           </a>
-          <a className="qi" href={contact.phoneHref} aria-label={call} title={call}>
+          <a
+            className="qi"
+            href={contact.phoneHref}
+            aria-label={call}
+            title={call}
+            onClick={() => track(phoneClick("header"))}
+          >
             <PhoneIcon />
           </a>
-          <BookButton className="btn">{t("book")}</BookButton>
+          <BookButton placement="header" className="btn">{t("book")}</BookButton>
         </div>
       </header>
       <nav className="sc" aria-label={t("nav.menu")} ref={strip}>

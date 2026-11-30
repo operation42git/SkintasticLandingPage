@@ -8,7 +8,7 @@ export function StickyBar() {
   const t = useTranslations("v2");
   return (
     <div className="sticky">
-      <BookButton className="btn">{t("book")}</BookButton>
+      <BookButton placement="sticky_bar" className="btn">{t("book")}</BookButton>
     </div>
   );
 }

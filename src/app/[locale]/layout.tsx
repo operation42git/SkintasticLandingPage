@@ -8,6 +8,7 @@ import { SITE_URL } from "@/config/booking";
 import { contact } from "@/config/contact";
 import { locationsOf } from "@/config/locations";
 import { CookieConsent } from "@/components/legal/CookieConsent";
+import { TagManager } from "@/components/legal/TagManager";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import "../fonts.css";
 import "../globals.css";
@@ -121,6 +122,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           {children}
           <CookieConsent />
+          <TagManager />
           <ScrollToTop />
         </NextIntlClientProvider>
       </body>

@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { contact, emailHref, givenLink } from "@/config/contact";
 import { ChatIcon, PhoneIcon } from "./icons";
+import { track } from "@/components/legal/TagManager";
+import { phoneClick, whatsappClick } from "@/lib/tracking";
 
 /** Kontakt: WhatsApp and call buttons; the e-mail line only once a real address is given. */
 export function Contact() {
@@ -20,11 +22,17 @@ export function Contact() {
           </div>
           <div>
             <div className="cbt">
-              <a className="btn" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
+              <a
+                className="btn"
+                href={contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track(whatsappClick("contact"))}
+              >
                 <ChatIcon />
                 {t("whatsappCta")}
               </a>
-              <a className="btn2" href={contact.phoneHref}>
+              <a className="btn2" href={contact.phoneHref} onClick={() => track(phoneClick("contact"))}>
                 <PhoneIcon />
                 {t("callCta", { phone: contact.phoneDisplay })}
               </a>
