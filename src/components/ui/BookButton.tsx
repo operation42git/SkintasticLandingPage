@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Ref } from "react";
 import { buildBookingHref, type LinkConsent } from "@/config/booking";
 import "@/config/consent";
 import { CONSENT_UPDATED_EVENT, getConsent, getHandover } from "@/lib/consent";
+import { bookClick, type BookPlacement } from "@/lib/tracking";
+import { track } from "@/components/legal/TagManager";
 
 /**
  * The cookie choice a booking link carries: ad-click IDs only while ads are allowed, and the handover (consent value and
@@ -26,13 +28,17 @@ export function useLinkConsent(): LinkConsent {
 }
 
 type BookButtonProps = {
+  /** Where the button sits, sent with the `book_click` event (brief landing-gtm-events). */
+  placement: BookPlacement;
   centar?: string;
   usluga?: string;
   className?: string;
+  /** The link element, for a view event (Offers). */
+  anchorRef?: Ref<HTMLAnchorElement>;
   children: React.ReactNode;
 };
 
-export function BookButton({ centar, usluga, className, children }: BookButtonProps) {
+export function BookButton({ placement, centar, usluga, className, anchorRef, children }: BookButtonProps) {
   const consent = useLinkConsent();
   const [href, setHref] = useState(() => buildBookingHref({ centar, usluga }));
 
@@ -41,7 +47,7 @@ export function BookButton({ centar, usluga, className, children }: BookButtonPr
   }, [centar, usluga, consent]);
 
   return (
-    <a href={href} className={className}>
+    <a ref={anchorRef} href={href} className={className} onClick={() => track(bookClick(placement, centar))}>
       {children}
     </a>
   );

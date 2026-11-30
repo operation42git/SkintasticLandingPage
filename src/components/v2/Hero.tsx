@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { confirmedCode } from "@/config/booking";
 import { HERO_VIDEO_V2 } from "@/config/design";
 import { visibleHeroOffers } from "@/config/hero-offers";
 import { BookButton } from "@/components/ui/BookButton";
 import { BaseLine, PriceAmount, usePrice } from "@/components/ui/Price";
+import { useViewEvent } from "@/components/legal/TagManager";
+import { offerView } from "@/lib/tracking";
 
 /** The hero's right side: the video, the poster alone for reduced motion, or a linen block until the file is given. */
 function HeroMedia({ label }: { label: string }) {
@@ -57,6 +59,8 @@ export function Hero() {
   const offerKey = offer ? `heroOffer.${offer.id}` : "";
   const hasOffer = offer ? t.has(`${offerKey}.price`) : false;
   const facts = t.raw("hero.facts") as string[];
+  const offerCard = useRef<HTMLDivElement>(null);
+  useViewEvent(offerCard, `offer_view:hero:${offer?.id ?? ""}`, offer && hasOffer ? offerView(offer.code) : null);
 
   return (
     <div className="wrap">
@@ -70,12 +74,12 @@ export function Hero() {
           </h1>
           <p className="sv">{t("hero.service")}</p>
           {offer && hasOffer ? (
-            <div className="hof">
+            <div className="hof" ref={offerCard}>
               <span className="k ko">{t(`${offerKey}.label`)}</span>
               <HeroPrice code={offer.code} typed={t(`${offerKey}.price`)} />
               <p className="hn">{t(`${offerKey}.note`)}</p>
               <div className="cta">
-                <BookButton usluga={confirmedCode(offer.code)} className="btn">
+                <BookButton placement="hero" usluga={confirmedCode(offer.code)} className="btn">
                   {t(`${offerKey}.cta`)}
                 </BookButton>
                 <span className="until">{t(`${offerKey}.until`)}</span>

@@ -1,10 +1,13 @@
 "use client";
 
+import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { confirmedCode } from "@/config/booking";
 import { OFFERS_IMAGE_V2 } from "@/config/design";
 import { daysInWords, hoursInWords, shortDate, studiosInWords, type OfferWindowV2 } from "@/config/offers-v2";
 import { BookButton } from "@/components/ui/BookButton";
+import { useViewEvent } from "@/components/legal/TagManager";
+import { offerView } from "@/lib/tracking";
 
 function Clock() {
   return (
@@ -12,6 +15,23 @@ function Clock() {
       <circle cx="12" cy="12" r="8.5" />
       <path d="M12 7.5V12l3 2" />
     </svg>
+  );
+}
+
+/** One offer row: a booking link that sends offer_view once it is in view. */
+function OfferRow({ offer, children }: { offer: OfferWindowV2; children: React.ReactNode }) {
+  const row = useRef<HTMLAnchorElement>(null);
+  useViewEvent(row, `offer_view:row:${offer.name}-${offer.percent}`, offerView(offer.serviceCode));
+  return (
+    <BookButton
+      anchorRef={row}
+      placement="offers"
+      usluga={confirmedCode(offer.serviceCode ?? undefined)}
+      centar={offer.locations.length === 1 ? offer.locations[0].slug : undefined}
+      className="of"
+    >
+      {children}
+    </BookButton>
   );
 }
 
@@ -42,12 +62,7 @@ export function Offers({ offers }: { offers: OfferWindowV2[] }) {
         <div className="oimg" role="img" aria-label={t("imageAlt")} />
         <div className="orows">
           {offers.map((offer) => (
-            <BookButton
-              key={`${offer.name}-${offer.percent}`}
-              usluga={confirmedCode(offer.serviceCode ?? undefined)}
-              centar={offer.locations.length === 1 ? offer.locations[0].slug : undefined}
-              className="of"
-            >
+            <OfferRow key={`${offer.name}-${offer.percent}`} offer={offer}>
               <div>
                 <h3>{offer.name}</h3>
                 {offer.ranges.map((range, index) => (
@@ -69,7 +84,7 @@ export function Offers({ offers }: { offers: OfferWindowV2[] }) {
                   →
                 </span>
               </span>
-            </BookButton>
+            </OfferRow>
           ))}
         </div>
       </div>

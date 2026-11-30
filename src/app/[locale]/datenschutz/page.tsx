@@ -13,6 +13,42 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+type CookieRow = { name: string; provider: string; purpose: string; duration: string };
+
+/** The cookie list (brief landing-gtm-events point 3): one table per category. */
+function CookieTable({ title, rows, head }: { title: string; rows: CookieRow[]; head: string[] }) {
+  return (
+    <>
+      <h3 className="font-semibold text-[#1a1516]">{title}</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-[14px]">
+          <thead>
+            <tr className="border-b border-[#e8e4de] text-[#1a1516]">
+              {head.map((cell) => (
+                <th key={cell} className="py-2 pr-4 font-semibold">
+                  {cell}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.name} className="border-b border-[#e8e4de] align-top">
+                <td className="py-2 pr-4 font-mono text-[13px] text-[#1a1516]">{row.name}</td>
+                <td className="py-2 pr-4">{row.provider}</td>
+                <td className="py-2 pr-4">{row.purpose}</td>
+                <td className="py-2 pr-4 whitespace-nowrap">{row.duration}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+const GOOGLE = "Google Ireland Ltd.";
+
 function DatenschutzHR() {
   return (
     <>
@@ -77,6 +113,34 @@ function DatenschutzHR() {
           postaviti preglednik da vas obavještava o postavljanju kolačića i da to dopuštate samo u
           pojedinim slučajevima.
         </p>
+        <p>
+          Google Tag Manager i Googleovi kolačići učitavaju se tek nakon što u postavkama kolačića
+          dopustite Analitiku ili Oglase. Svoj izbor možete u svakom trenutku promijeniti putem
+          poveznice „Postavke kolačića” u podnožju stranice.
+        </p>
+        <CookieTable
+          title="Nužni (uvijek aktivni)"
+          head={["Kolačić", "Pružatelj", "Svrha", "Trajanje"]}
+          rows={[
+            { name: "skt_consent", provider: "skintastic", purpose: "Pohranjuje vaš izbor kolačića.", duration: "180 dana" },
+            { name: "skt_consent_id", provider: "skintastic", purpose: "Oznaka vašeg izbora u evidenciji privola.", duration: "180 dana" },
+          ]}
+        />
+        <CookieTable
+          title="Analitika (samo uz vašu privolu)"
+          head={["Kolačić", "Pružatelj", "Svrha", "Trajanje"]}
+          rows={[
+            { name: "_ga", provider: GOOGLE, purpose: "Google Analytics: razlikuje posjetitelje.", duration: "2 godine" },
+            { name: "_ga_*", provider: GOOGLE, purpose: "Google Analytics: pamti stanje posjeta.", duration: "2 godine" },
+          ]}
+        />
+        <CookieTable
+          title="Oglasi (samo uz vašu privolu)"
+          head={["Kolačić", "Pružatelj", "Svrha", "Trajanje"]}
+          rows={[
+            { name: "_gcl_au", provider: GOOGLE, purpose: "Google Ads: mjeri uspješnost oglasa.", duration: "90 dana" },
+          ]}
+        />
       </Section>
 
       <Section title="Društveni mediji">
@@ -192,6 +256,34 @@ function DatenschutzDE() {
           das Setzen von Cookies informiert und Sie dies nur im Einzelfall erlauben. Bei der
           Deaktivierung von Cookies kann die Funktionalität der Website jedoch eingeschränkt sein.
         </p>
+        <p>
+          Google Tag Manager und die Cookies von Google werden erst geladen, nachdem Sie in den
+          Cookie-Einstellungen Analyse oder Werbung erlaubt haben. Ihre Wahl können Sie jederzeit
+          über den Link „Cookie-Einstellungen“ in der Fußzeile ändern.
+        </p>
+        <CookieTable
+          title="Notwendig (immer aktiv)"
+          head={["Cookie", "Anbieter", "Zweck", "Dauer"]}
+          rows={[
+            { name: "skt_consent", provider: "skintastic", purpose: "Speichert Ihre Cookie-Auswahl.", duration: "180 Tage" },
+            { name: "skt_consent_id", provider: "skintastic", purpose: "Kennung Ihrer Auswahl im Einwilligungsprotokoll.", duration: "180 Tage" },
+          ]}
+        />
+        <CookieTable
+          title="Analyse (nur mit Ihrer Einwilligung)"
+          head={["Cookie", "Anbieter", "Zweck", "Dauer"]}
+          rows={[
+            { name: "_ga", provider: GOOGLE, purpose: "Google Analytics: unterscheidet Besucher.", duration: "2 Jahre" },
+            { name: "_ga_*", provider: GOOGLE, purpose: "Google Analytics: speichert den Sitzungsstatus.", duration: "2 Jahre" },
+          ]}
+        />
+        <CookieTable
+          title="Werbung (nur mit Ihrer Einwilligung)"
+          head={["Cookie", "Anbieter", "Zweck", "Dauer"]}
+          rows={[
+            { name: "_gcl_au", provider: GOOGLE, purpose: "Google Ads: misst den Erfolg von Anzeigen.", duration: "90 Tage" },
+          ]}
+        />
       </Section>
 
       <Section title="Social Media">
