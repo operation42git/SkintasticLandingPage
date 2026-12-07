@@ -41,7 +41,8 @@ export const locations: Location[] = [
   {
     id: "arena",
     type: "teaser",
-    slug: "",
+    // Bookable in the app from its opening day (Ivan, 2026-12-07): the teaser shows "Rezerviraj ovdje".
+    slug: "skintastic-arena",
     name: "skintastic Arena",
     address: "Jaruščica 9b, Zagreb",
     hours: { hr: "", en: "" },
