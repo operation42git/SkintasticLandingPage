@@ -40,3 +40,15 @@ Rules:
 
 Retired on 2026-11-24 (Ivan): its six offer photos had prices printed in the image with no bazna cijena. Its sections,
 offer cards, photos and messages are removed; the landing has one design.
+
+## Update (Ivan, 2026-12-10): no price without its bazna cijena
+
+Pravilnik o isticanju bazne cijene (NN 132/2026): wherever a retail price is shown, its bazna cijena goes next to it.
+- **The line:** "Bazna cijena: {amount}" / "Base price: {amount}" / "Basispreis: {amount}". It is the app's
+  `baseAmountCents`, the same value as the booking page and the price list file.
+- **When prices show:** only with `NEXT_PUBLIC_PRICES_FROM_APP=1` and an app price that has a bazna cijena.
+- **When they don't:** with the switch off, while reading, when the read fails, or when the app has no price or no
+  base for a code. The typed prices in the messages are no longer shown.
+- **The hero box** then shows its label, text and button without a price.
+- **The offers block** shows only a percentage ("Do −30 %"). If it ever shows a euro amount, the bazna cijena goes
+  next to it too.

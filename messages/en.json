@@ -1,7 +1,7 @@
 {
   "scrollTop": "Back to top",
   "prices": {
-    "base": "Price on {date}: {amount}"
+    "base": "Base price: {amount}"
   },
   "meta": {
     "title": "Laser hair removal in Zagreb | skintastic",

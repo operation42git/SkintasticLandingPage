@@ -7,6 +7,21 @@ a lawyer is still to confirm:
 
 So the file is served from skintastic.hr itself, always current, and not by forwarding to booking.satindesk.com.
 
+## Now: a direct link (Ivan, 2026-12-10)
+
+No relay for now, to avoid the extra DigitalOcean cost:
+- The footer's "Cjenik (CSV)" / "Price list (CSV)" / "Preisliste (CSV)" links straight to the app's file,
+  `{booking origin}/api/public/franchisees/{partner}/cjenik` (`priceListUrl()` in `src/config/prices.ts`; the
+  partner is read from `NEXT_PUBLIC_BOOKING_URL`). It shows with `NEXT_PUBLIC_PRICE_LIST=1`.
+- Nothing on the site links to `skintastic.hr/cjenik`.
+- **Per-studio files:** no landing change. Once the app publishes one file per studio, the same partner address shows
+  its "Cjenici" page listing each studio's file.
+
+**The relay is parked.** `services/cjenik` stays in the repository, unused and not deployed. Set it up (the steps
+below) only if the ministry, or the lawyer, says the file must be served from the trader's own domain.
+
+## The parked relay
+
 ## How
 
 The landing is a static site and can't fetch from another server, so a small relay service runs next to it in the

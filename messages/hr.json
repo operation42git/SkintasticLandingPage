@@ -1,7 +1,7 @@
 {
   "scrollTop": "Na vrh",
   "prices": {
-    "base": "Cijena na {date}: {amount}"
+    "base": "Bazna cijena: {amount}"
   },
   "meta": {
     "title": "Laserska epilacija u Zagrebu | skintastic",
