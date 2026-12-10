@@ -7,6 +7,12 @@ import { externalHref, locationsOf } from "@/config/locations";
 import { OPEN_CONSENT_EVENT } from "@/components/legal/CookieConsent";
 import { withBrand } from "@/components/ui/Brand";
 
+/**
+ * "Cjenik (CSV)": skintastic.hr/cjenik, served by the price list relay (services/cjenik), not by this static site.
+ * Shown only once the relay runs in the DigitalOcean app (NEXT_PUBLIC_PRICE_LIST=1), so the link never 404s.
+ */
+const PRICE_LIST = process.env.NEXT_PUBLIC_PRICE_LIST === "1";
+
 /** The only dark area; the existing footer texts and legal links. */
 export function Footer() {
   const t = useTranslations("footer");
@@ -58,6 +64,7 @@ export function Footer() {
             <b>{t("legal")}</b>
             <Link href={`/${locale}/datenschutz`}>{t("privacyPolicy")}</Link>
             <Link href={`/${locale}/impressum`}>{t("imprint")}</Link>
+            {PRICE_LIST ? <a href={`/cjenik?lang=${locale}`}>{t("priceList")}</a> : null}
             <button
               type="button"
               className="row"

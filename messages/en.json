@@ -112,6 +112,7 @@
     "world": "skintastic worldwide",
     "legal": "Legal",
     "privacyPolicy": "Privacy policy",
+    "priceList": "Price list (CSV)",
     "imprint": "Impressum",
     "soon": "coming soon",
     "company": "DMT active solutions d.o.o.",
@@ -175,11 +176,10 @@
     },
     "heroOffer": {
       "pazusi": {
-        "label": "See for yourself · first treatment · Underarms",
+        "label": "See for yourself · Underarms",
         "price": "€19.90",
-        "note": "The fastest way to feel the difference. You keep the price until the cycle is complete.",
-        "cta": "Book your first treatment →",
-        "until": "Offer until 31 Dec."
+        "note": "The fastest way to feel the difference.",
+        "cta": "Book your first treatment →"
       }
     },
     "treatments": {

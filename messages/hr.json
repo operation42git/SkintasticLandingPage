@@ -112,6 +112,7 @@
     "world": "skintastic u svijetu",
     "legal": "Pravno",
     "privacyPolicy": "Zaštita podataka",
+    "priceList": "Cjenik (CSV)",
     "imprint": "Impressum",
     "soon": "uskoro",
     "company": "DMT active solutions d.o.o.",
@@ -175,11 +176,10 @@
     },
     "heroOffer": {
       "pazusi": {
-        "label": "Uvjeri se · prvi tretman · Pazusi",
+        "label": "Uvjeri se · Pazusi",
         "price": "19,90 €",
-        "note": "Najbrži način da osjetiš razliku. Cijenu zadržavaš do kraja ciklusa.",
-        "cta": "Rezerviraj prvi tretman →",
-        "until": "Ponuda do 31. 12."
+        "note": "Najbrži način da osjetiš razliku.",
+        "cta": "Rezerviraj prvi tretman →"
       }
     },
     "treatments": {

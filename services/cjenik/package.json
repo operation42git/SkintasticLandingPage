@@ -1,0 +1,11 @@
+{
+  "name": "skintastic-cjenik-relay",
+  "private": true,
+  "description": "Serves the booking app's price list files from skintastic.hr/cjenik (docs/briefs/landing-cjenik.md).",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
