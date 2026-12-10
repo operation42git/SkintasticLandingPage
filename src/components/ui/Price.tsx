@@ -26,25 +26,26 @@ export function usePrices(): Prices | undefined {
 }
 
 /**
- * A price by catalogue code. Switch off: `typed` (today's text). Switch on: the app's lowest price, or nothing
- * while reading and when the app doesn't return the code (never a typed price).
+ * A price by catalogue code: the app's lowest price, shown only together with its bazna cijena (Pravilnik o isticanju
+ * bazne cijene, NN 132/2026; Ivan, 2026-12-10). Nothing with the switch off, while reading, when the read fails, when
+ * the app doesn't return the code or has no bazna cijena for it: never a typed price, never one without its base.
  */
 export function usePrice(code: string): { show: boolean; text: string | null; info: PriceInfo | null } {
   const locale = useLocale();
   const prices = usePrices();
-  if (!PRICES_FROM_APP) return { show: true, text: null, info: null };
+  if (!PRICES_FROM_APP) return { show: false, text: null, info: null };
   const info = prices?.get(code) ?? null;
-  return { show: info !== null, text: info ? formatAmount(info.cents, locale) : null, info };
+  const show = info !== null && info.baseCents !== null && info.baseDate !== null;
+  return { show, text: show && info ? formatAmount(info.cents, locale) : null, info: show ? info : null };
 }
 
-/** The amount: the app's when the switch is on, else `typed`. Renders nothing when the app has no price. */
-export function PriceAmount({ code, typed }: { code: string; typed: ReactNode }) {
+/** The app's amount, or nothing (see usePrice). `typed` is kept for the callers but no longer shown. */
+export function PriceAmount({ code }: { code: string; typed?: ReactNode }) {
   const { show, text } = usePrice(code);
-  if (!PRICES_FROM_APP) return <>{typed}</>;
   return show ? <>{text}</> : null;
 }
 
-/** "Cijena na 10. 9. 2026.: 99,90 €", only with the switch on and a base set; otherwise nothing. */
+/** "Bazna cijena: 99,90 €", the app's bazna cijena (the booking page's and the price list file's), next to its price. */
 export function BaseLine({ code, className }: { code: string; className?: string }) {
   const locale = useLocale();
   const t = useTranslations("prices");

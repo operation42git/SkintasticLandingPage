@@ -110,3 +110,14 @@ export function formatBaseDate(date: string, locale: string): string {
   if (locale === "de") return `${d}.${m}.${y}`;
   return `${Number(d)}. ${Number(m)}. ${y}.`;
 }
+
+/**
+ * The app's price list file for the partner (NN 132/2026; Ivan, 2026-12-10), linked from the footer:
+ * {booking origin}/api/public/franchisees/{partner}/cjenik. Once the app publishes one file per studio, the same
+ * address shows its "Cjenici" page listing them, so the link needs no change. Null when the booking address names no
+ * partner.
+ */
+export function priceListUrl(): string | null {
+  const slug = partnerSlug();
+  return slug ? `${new URL(BOOKING_URL).origin}/api/public/franchisees/${encodeURIComponent(slug)}/cjenik` : null;
+}
