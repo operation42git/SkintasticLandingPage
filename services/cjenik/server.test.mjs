@@ -10,7 +10,7 @@ const DISPOSITION = 'attachment; filename="cjenik_00000000000_skintastic-zagreb_
 const calls = [];
 let upstream = () => new Response(CSV, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": DISPOSITION } });
 const fakeFetch = async (url, init) => {
-  calls.push(url);
+  calls.push(`${url} ${init?.headers?.Accept ?? ""}`);
   return upstream(url, init);
 };
 const quiet = { warn() {} };
@@ -18,7 +18,7 @@ const quiet = { warn() {} };
 let base;
 let server;
 before(async () => {
-  const handler = createHandler({ bookingUrl: "https://booking.satindesk.com/skintastic-zagreb", fetchImpl: fakeFetch, log: quiet });
+  const handler = createHandler({ bookingUrl: "https://booking.satindesk.com/skintastic-zagreb", fetchImpl: fakeFetch, log: quiet, cacheMs: 0 });
   server = createServer((req, res) => void handler(req, res));
   await new Promise((resolve) => server.listen(0, resolve));
   base = `http://127.0.0.1:${server.address().port}`;
@@ -46,16 +46,19 @@ describe("the partner file", () => {
       assert.equal(res.headers.get("content-type"), "text/csv; charset=utf-8");
       assert.equal(res.headers.get("content-disposition"), DISPOSITION);
       assert.equal(await res.text(), CSV);
-      assert.deepEqual(calls, ["https://booking.satindesk.com/api/public/franchisees/skintastic-zagreb/cjenik"]);
+      assert.deepEqual(calls, [
+        "https://booking.satindesk.com/api/public/franchisees/skintastic-zagreb/cjenik application/json",
+        "https://booking.satindesk.com/api/public/franchisees/skintastic-zagreb/cjenik text/csv",
+      ]);
     });
   }
 
-  it("is never an open proxy: other names are 404 and never fetched", async () => {
+  it("is never an open proxy: other names are 404 and only the list is read", async () => {
     calls.length = 0;
     for (const path of ["/cjenik/other.csv", "/cjenik/../x.csv", "/cjenik/Skintastic.csv", "/cjenik/a/b.csv", "/cjenik/x.txt"]) {
       assert.equal((await fetch(base + path)).status, 404, path);
     }
-    assert.equal(calls.length, 0);
+    assert.ok(calls.every((call) => call.endsWith(" application/json")), calls.join(" | "));
   });
 
   it("answers 502 when the app fails or sends something else", async () => {
@@ -101,5 +104,56 @@ describe("without a partner in BOOKING_URL", () => {
     const res = await fetch(`http://127.0.0.1:${s.address().port}/cjenik/skintastic-zagreb.csv`);
     assert.equal(res.status, 503);
     s.close();
+  });
+});
+
+describe("the app's list of files (JSON)", () => {
+  const ORIGIN = "https://booking.satindesk.com";
+  const list = (files) => () =>
+    new Response(JSON.stringify({ partner: "skintastic-zagreb", publishedAt: "2027-01-04T08:00:00Z", files }), {
+      headers: { "content-type": "application/json; charset=utf-8" },
+    });
+  const studioCsv = (name) => new Response(`Naziv usluge;Maloprodajna cijena (EUR);Bazna cijena (EUR)\n${name};1;1\n`, {
+    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${name}.csv"` },
+  });
+
+  it("lists one file per studio and relays each from its fixed address", async () => {
+    const saved = upstream;
+    const files = list([
+      { studio: "skintastic-zapad", name: "Skintastic Zapad", oib: "1", url: `${ORIGIN}/api/public/locations/skintastic-zapad/cjenik` },
+      { studio: "skintastic-arena", name: "Skintastic Arena", oib: "1", url: `${ORIGIN}/api/public/locations/skintastic-arena/cjenik` },
+      { studio: "evil", name: "Elsewhere", oib: "1", url: "https://evil.example/cjenik" },
+    ]);
+    upstream = (url, init) => (init?.headers?.Accept === "application/json" ? files() : studioCsv(url.split("/").at(-2)));
+    const page = await (await fetch(base + "/cjenik")).text();
+    assert.match(page, /href="\/cjenik\/skintastic-zapad\.csv"[^>]*>skintastic Zapad</);
+    assert.match(page, /href="\/cjenik\/skintastic-arena\.csv"/);
+    assert.doesNotMatch(page, /evil/);
+    const res = await fetch(base + "/cjenik/skintastic-arena.csv");
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("content-disposition"), 'attachment; filename="skintastic-arena.csv"');
+    assert.equal((await fetch(base + "/cjenik/evil.csv")).status, 404);
+    assert.equal((await fetch(base + "/cjenik/skintastic-zagreb.csv")).status, 404);
+    upstream = saved;
+  });
+
+  it("serves equal lists (studio null) as the partner's file", async () => {
+    const saved = upstream;
+    const partnerCsv = `${ORIGIN}/api/public/franchisees/skintastic-zagreb/cjenik?format=csv`;
+    const files = list([{ studio: null, name: "Za sva prodajna mjesta", oib: "1", url: partnerCsv }]);
+    const fetched = [];
+    upstream = (url, init) => (init?.headers?.Accept === "application/json" ? files() : (fetched.push(url), studioCsv("sva")));
+    const page = await (await fetch(base + "/cjenik")).text();
+    assert.match(page, /href="\/cjenik\/skintastic-zagreb\.csv"[^>]*>Cjenik \(CSV\)</);
+    assert.equal((await fetch(base + "/cjenik/skintastic-zagreb.csv")).status, 200);
+    assert.deepEqual(fetched, [partnerCsv]);
+    upstream = saved;
+  });
+
+  it("lists nothing when the app has no open studio (404)", async () => {
+    const saved = upstream;
+    upstream = () => new Response("", { status: 404 });
+    assert.match(await (await fetch(base + "/cjenik")).text(), /nije dostupan/);
+    upstream = saved;
   });
 });

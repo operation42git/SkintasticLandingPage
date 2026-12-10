@@ -24,10 +24,17 @@ Rules:
 - Only listed names are served; anything else is a 404 and is never fetched.
 - If the app fails, the file answers 502 and the page says the list is unavailable.
 
-**Per-studio files (later):** the app will publish one file per studio once their prices differ (from 4 Jan; brief
-fix-price-list-file-rules). Its partner address then serves a "Cjenici" list. `listFiles()` in `server.mjs` reads
-that list, so the page grows by itself, and `/cjenik/{studio}.csv` relays each studio's file. That needs the list's
-format from the app brief; until then there is one partner file.
+**Per-studio files:** the app will publish one file per studio once their prices differ (from 4 Jan; brief
+fix-price-list-file-rules, "The partner address for software"). `listFiles()` asks the partner address with
+`Accept: application/json`:
+- **A JSON list** `{"files": [{"studio", "name", "oib", "url", …}]}`: one entry per studio, each served at
+  `/cjenik/{studio}.csv` from its fixed `url`. An entry with `studio: null` (equal lists) is served at
+  `/cjenik/{partner}.csv`. Only urls on the booking origin are taken.
+- **Today's answer**, the partner's CSV itself: one file at `/cjenik/{partner}.csv`.
+- **404:** no files.
+
+It deliberately doesn't use `?format=json`: today's app rejects it with a 400. The list is read at most once a minute,
+so a new studio appears without a landing change.
 
 **Footer:** "Cjenik (CSV)" / "Price list (CSV)" / "Preisliste (CSV)" in the Pravno column. It shows only with
 `NEXT_PUBLIC_PRICE_LIST=1`, so it goes live with the relay, never before.

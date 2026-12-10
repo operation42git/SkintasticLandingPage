@@ -8,8 +8,8 @@
  *                              app's Content-Type and Content-Disposition (the prescribed file name)
  * Works whether or not DigitalOcean strips the /cjenik prefix. No dependencies; Node 20 or later.
  *
- * Per-studio files (Zapad, Arena) come once the app publishes them; the list then grows from the app's own list
- * (see `listFiles`), without a landing change.
+ *   /cjenik/{studio}.csv       a studio's file, once the app publishes one per studio (see `listFiles`)
+ * The list comes from the app on every request (cached a minute), so a new studio shows up without a landing change.
  */
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
@@ -94,27 +94,76 @@ ${items}
 </html>`;
 }
 
-/**
- * The files to list. Today the app's partner address answers with the partner's CSV itself, so there is one file.
- * When the app switches that address to its "Cjenici" list of per-studio files, read that list here (its format comes
- * with the app's brief fix-price-list-file-rules).
- */
-async function listFiles(source, fetchImpl) {
-  const response = await fetchImpl(partnerFileUrl(source), { method: "GET", headers: { Accept: "text/csv" } });
-  if (!response.ok) return [];
-  const type = response.headers.get("content-type") ?? "";
-  await response.body?.cancel?.();
-  return type.startsWith("text/csv") ? [{ slug: source.partner }] : [];
-}
-
 function partnerFileUrl(source) {
   return `${source.origin}/api/public/franchisees/${encodeURIComponent(source.partner)}/cjenik`;
 }
 
+/** "Skintastic Zapad" → "skintastic Zapad": the brand is always lowercase (as on the landing). */
+function brandCase(text) {
+  return String(text).replace(/\bskintastic\b/gi, "skintastic");
+}
+
+/**
+ * The files, each { slug, label?, url }: `slug` is the address part (/cjenik/{slug}.csv), `url` the app's fixed file.
+ *
+ * The app's partner address asked for JSON (`Accept: application/json`; brief fix-price-list-file-rules, "The partner address for software"):
+ *   {"partner", "files": [{"studio": slug or null, "name", "oib", "url", "fileName", "publishedAt"}]}
+ * One entry per OIB; `studio: null` (the studios' lists are equal) is served as the partner's file. Before the app
+ * ships that answer it sends the partner's CSV itself (text/csv): then that is the one file. 404: no file.
+ * Only files on the booking origin are taken, so the relay can never be pointed at another server.
+ */
+export async function listFiles(source, fetchImpl) {
+  // Asked with the Accept header only: today's app rejects ?format=json (400) but answers this with its CSV.
+  const response = await fetchImpl(partnerFileUrl(source), { headers: { Accept: "application/json" } });
+  const type = response.headers.get("content-type") ?? "";
+  if (!response.ok) {
+    await response.body?.cancel?.();
+    // 404: no open public studio, so no file. Anything else is a failure (502 for a file, "unavailable" on the page).
+    if (response.status === 404) return [];
+    throw new Error(`answered ${response.status}`);
+  }
+  if (type.startsWith("text/csv")) {
+    await response.body?.cancel?.();
+    return [{ slug: source.partner, url: partnerFileUrl(source) }];
+  }
+  if (!type.startsWith("application/json")) {
+    await response.body?.cancel?.();
+    throw new Error(`unexpected ${type || "no content type"}`);
+  }
+  const body = await response.json();
+  const files = [];
+  for (const entry of Array.isArray(body?.files) ? body.files : []) {
+    let url;
+    try {
+      url = new URL(entry?.url);
+    } catch {
+      continue;
+    }
+    if (url.origin !== source.origin) continue;
+    const studio = entry.studio ?? null;
+    let slug = studio === null ? source.partner : String(studio);
+    if (!NAME.test(slug)) continue;
+    // Equal lists under several OIBs: one partner entry per OIB.
+    if (files.some((f) => f.slug === slug)) slug = `${slug}-${String(entry.oib ?? files.length).replace(/[^0-9a-z]/gi, "")}`;
+    if (!NAME.test(slug) || files.some((f) => f.slug === slug)) continue;
+    files.push({ slug, url: url.href, ...(studio !== null && entry.name ? { label: brandCase(entry.name) } : {}) });
+  }
+  return files;
+}
+
 /** The request handler, with the booking address and `fetch` passed in (tests give their own). */
-export function createHandler({ bookingUrl, fetchImpl = fetch, log = console }) {
+export function createHandler({ bookingUrl, fetchImpl = fetch, log = console, cacheMs = 60_000 }) {
   const source = partnerOf(bookingUrl ?? "");
   if (!source) log.warn(`cjenik: BOOKING_URL names no partner ({origin}/{partner}), every file answers 503`);
+
+  // The list, read at most once a minute (the page and its file links ask in quick succession).
+  let cached = null;
+  const files = async () => {
+    if (cached && Date.now() - cached.at < cacheMs) return cached.files;
+    const list = await listFiles(source, fetchImpl);
+    cached = { at: Date.now(), files: list };
+    return list;
+  };
 
   return async function handle(req, res) {
     const url = new URL(req.url ?? "/", "http://relay");
@@ -130,33 +179,40 @@ export function createHandler({ bookingUrl, fetchImpl = fetch, log = console }) 
 
     if (rest === "/") {
       const lang = url.searchParams.get("lang") ?? "hr";
-      let files = [];
+      let list = [];
       if (source) {
         try {
-          files = await listFiles(source, fetchImpl);
+          list = await files();
         } catch (error) {
           log.warn(`cjenik: list read failed (${error?.message ?? error})`);
         }
       }
-      return send(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }, listPage(lang, files));
+      return send(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }, listPage(lang, list));
     }
 
     const match = rest.match(/^\/([a-z0-9-]+)\.csv$/);
     if (!match || !NAME.test(match[1])) return send(404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
     if (!source) return send(503, { "Content-Type": "text/plain; charset=utf-8" }, "Price list not configured");
-    // Only the partner's file for now; studio files once the app publishes them.
-    if (match[1] !== source.partner) return send(404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
+    // Only the files the app lists; anything else is never fetched.
+    let file;
+    try {
+      file = (await files()).find((f) => f.slug === match[1]);
+    } catch (error) {
+      log.warn(`cjenik: list read failed (${error?.message ?? error})`);
+      return send(502, { "Content-Type": "text/plain; charset=utf-8" }, "Price list temporarily unavailable");
+    }
+    if (!file) return send(404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
 
     let upstream;
     try {
-      upstream = await fetchImpl(partnerFileUrl(source), { headers: { Accept: "text/csv" } });
+      upstream = await fetchImpl(file.url, { headers: { Accept: "text/csv" } });
     } catch (error) {
-      log.warn(`cjenik: ${partnerFileUrl(source)} failed (${error?.message ?? error})`);
+      log.warn(`cjenik: ${file.url} failed (${error?.message ?? error})`);
       return send(502, { "Content-Type": "text/plain; charset=utf-8" }, "Price list temporarily unavailable");
     }
     const type = upstream.headers.get("content-type") ?? "";
     if (!upstream.ok || !type.startsWith("text/csv")) {
-      log.warn(`cjenik: ${partnerFileUrl(source)} answered ${upstream.status} ${type}`);
+      log.warn(`cjenik: ${file.url} answered ${upstream.status} ${type}`);
       await upstream.body?.cancel?.();
       return send(502, { "Content-Type": "text/plain; charset=utf-8" }, "Price list temporarily unavailable");
     }
