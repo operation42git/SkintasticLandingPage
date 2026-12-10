@@ -53,3 +53,10 @@ Both designs show the partner's real time offers from the app (name, percentage,
 - The rest of the current design.
 
 **Estimate** Half a day to a day.
+
+## Update (Ivan, 2026-12-10)
+
+Booking pages moved to `{booking origin}/{partner}` (Skintastic ADR-0078); `/book/f/{partner}` only redirects.
+Production's `NEXT_PUBLIC_BOOKING_URL=https://booking.satindesk.com/skintastic-zagreb` named no partner for the old
+parser, so offers and prices were never read. The partner is now read from both forms (`src/lib/booking-url.ts`,
+tests in `booking-url.test.mts`).

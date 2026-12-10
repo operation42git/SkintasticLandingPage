@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { BOOKING_URL } from "@/config/booking";
+import { partnerSlugOf } from "@/lib/booking-url";
 import { locationsOf } from "@/config/locations";
 
 /**
@@ -68,10 +69,9 @@ const DEMO: readonly OfferWindowV2[] = [
 const TIME = /^\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** The partner slug of a `/book/f/{slug}` entry, or null for any other path. */
+/** The partner's short name in NEXT_PUBLIC_BOOKING_URL: `{origin}/{slug}` or the legacy `{origin}/book/f/{slug}`. */
 export function partnerSlug(bookingUrl: string = BOOKING_URL): string | null {
-  const match = new URL(bookingUrl).pathname.match(/^\/book\/f\/([^/]+)\/?$/);
-  return match ? decodeURIComponent(match[1]) : null;
+  return partnerSlugOf(bookingUrl);
 }
 
 function isRange(value: unknown): value is OfferRange {
@@ -117,7 +117,7 @@ function isOffer(value: unknown): value is OfferWindowV2 {
 export async function fetchOffers(locale: string): Promise<OfferWindowV2[] | null> {
   const slug = partnerSlug();
   if (!slug) {
-    console.warn(`Povoljniji termini: NEXT_PUBLIC_BOOKING_URL is not a partner entry (/book/f/{slug}), offers not read`);
+    console.warn(`Povoljniji termini: NEXT_PUBLIC_BOOKING_URL names no partner ({origin}/{partner} or {origin}/book/f/{partner}), offers not read`);
     return null;
   }
   const url = `${new URL(BOOKING_URL).origin}/api/public/v1/franchisees/${encodeURIComponent(slug)}/offers?lang=${encodeURIComponent(locale)}`;
