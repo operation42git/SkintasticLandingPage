@@ -65,7 +65,7 @@ export function lowestPrices(locations: ApiLocation[]): Map<string, PriceInfo> {
 export async function fetchPrices(): Promise<Map<string, PriceInfo> | null> {
   const slug = partnerSlug();
   if (!slug) {
-    console.warn("Cijene: NEXT_PUBLIC_BOOKING_URL is not a partner entry (/book/f/{slug}), prices not read");
+    console.warn("Cijene: NEXT_PUBLIC_BOOKING_URL names no partner ({origin}/{partner} or {origin}/book/f/{partner}), prices not read");
     return null;
   }
   const url = `${new URL(BOOKING_URL).origin}/api/public/v1/franchisees/${encodeURIComponent(slug)}/prices`;
