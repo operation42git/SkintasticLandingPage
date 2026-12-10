@@ -112,6 +112,7 @@
     "world": "skintastic weltweit",
     "legal": "Rechtliches",
     "privacyPolicy": "Datenschutzerklärung",
+    "priceList": "Preisliste (CSV)",
     "imprint": "Impressum",
     "soon": "demnächst",
     "company": "DMT active solutions d.o.o.",
@@ -175,11 +176,10 @@
     },
     "heroOffer": {
       "pazusi": {
-        "label": "Überzeug dich selbst · erste Behandlung · Achseln",
+        "label": "Überzeug dich selbst · Achseln",
         "price": "19,90 €",
-        "note": "Der schnellste Weg, den Unterschied zu spüren. Den Preis behältst du bis zum Ende des Zyklus.",
-        "cta": "Erste Behandlung buchen →",
-        "until": "Angebot bis 31.12."
+        "note": "Der schnellste Weg, den Unterschied zu spüren.",
+        "cta": "Erste Behandlung buchen →"
       }
     },
     "treatments": {

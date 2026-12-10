@@ -77,12 +77,12 @@ export function Hero() {
             <div className="hof" ref={offerCard}>
               <span className="k ko">{t(`${offerKey}.label`)}</span>
               <HeroPrice code={offer.code} typed={t(`${offerKey}.price`)} />
+              {/* The regular price from the app with its bazna cijena; no "Ponuda" or end date (Ivan, 2026-12-10). */}
               <p className="hn">{t(`${offerKey}.note`)}</p>
               <div className="cta">
                 <BookButton placement="hero" usluga={confirmedCode(offer.code)} className="btn">
                   {t(`${offerKey}.cta`)}
                 </BookButton>
-                <span className="until">{t(`${offerKey}.until`)}</span>
               </div>
             </div>
           ) : null}

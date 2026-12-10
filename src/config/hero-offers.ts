@@ -8,7 +8,7 @@ export type HeroOffer = {
   validUntil?: string;
 };
 
-export const heroOffers: HeroOffer[] = [{ id: "pazusi", code: "alc_underarms", validUntil: "2026-12-31" }];
+export const heroOffers: HeroOffer[] = [{ id: "pazusi", code: "alc_underarms" }];
 
 /** Offers past validUntil are not shown. An offer without a date stays. */
 export function visibleHeroOffers(now = new Date()): HeroOffer[] {
