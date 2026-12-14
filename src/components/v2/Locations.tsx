@@ -57,11 +57,20 @@ export function Locations() {
               {teaser ? (
                 <>
                   <p className="mut">{t("soon")}</p>
-                  {maps ? (
+                  {/* Once the studio is in the app, its appointments can be booked before it opens (Ivan, 2026-12-07). */}
+                  {location.slug ? <p className="mut">{t("bookNow")}</p> : null}
+                  {location.slug || maps ? (
                     <div className="ll">
-                      <a className="lnk2" href={maps} target="_blank" rel="noopener noreferrer">
-                        {t("directions")}
-                      </a>
+                      {location.slug ? (
+                        <BookButton placement="locations" centar={location.slug} className="lnk">
+                          {t("book")}
+                        </BookButton>
+                      ) : null}
+                      {maps ? (
+                        <a className="lnk2" href={maps} target="_blank" rel="noopener noreferrer">
+                          {t("directions")}
+                        </a>
+                      ) : null}
                     </div>
                   ) : null}
                 </>
