@@ -53,13 +53,18 @@ export function confirmedCode(code: string | undefined): string | undefined {
 }
 
 export function buildBookingHref(
-  options: { centar?: string; usluga?: string } = {},
+  options: { centar?: string; usluga?: string; utm?: Readonly<Record<string, string>> } = {},
   pageSearch = "",
   consent: LinkConsent = { adsAllowed: false },
 ): string {
   const url = new URL(BOOKING_URL);
   if (options.centar) url.searchParams.set("centar", options.centar);
   if (options.usluga) url.searchParams.set("usluga", options.usluga);
+  // A link's own utm keys (the Arena opening offers); the visitor's own campaign keys below replace them.
+  for (const key of UTM_PARAMS) {
+    const value = options.utm?.[key];
+    if (value) url.searchParams.set(key, value);
+  }
 
   const incoming = new URLSearchParams(
     pageSearch.startsWith("?") ? pageSearch.slice(1) : pageSearch,

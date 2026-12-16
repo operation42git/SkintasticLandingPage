@@ -43,6 +43,7 @@ Pushed only while the container is loaded (before consent nothing is pushed or q
 |---|---|
 | `header` | the header button |
 | `hero` | the hero offer |
+| `opening` | an offer row in "Otvorenje skintastic Arena" (until 31. 1. 2027.) |
 | `treatments` | "Svi tretmani" |
 | `prices` | the featured treatment cards with prices |
 | `offers` | Povoljniji termini rows |
@@ -52,7 +53,7 @@ Pushed only while the container is loaded (before consent nothing is pushed or q
 `footer` is reserved: the footer has no booking link today. `offers` and `locations` are additions to the brief's list,
 because those buttons exist on the page.
 
-`offer_view` is sent for the hero offer and each Povoljniji termini row.
+`offer_view` is sent for the hero offer, each Otvorenje skintastic Arena row and each Povoljniji termini row.
 
 ## Privacy page
 

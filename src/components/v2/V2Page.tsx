@@ -6,6 +6,7 @@ import { useLocale } from "next-intl";
 import { loadOffers, setOffersShown, type OfferWindowV2 } from "@/config/offers-v2";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
+import { Opening, useOpening } from "./Opening";
 import { Treatments } from "./Treatments";
 import { Offers } from "./Offers";
 import { Steps } from "./Steps";
@@ -34,11 +35,14 @@ export function V2Page() {
       cancelled = true;
     };
   }, [locale]);
+  // The Arena opening offers (until 31. 1. 2027.); the hero links down to them while they show.
+  const opening = useOpening();
   return (
     <div className="v2">
       <Header />
       <main>
-        <Hero />
+        <Hero opening={opening.length > 0} />
+        <Opening rows={opening} />
         <Treatments />
         <Offers offers={offers} />
         <Steps />

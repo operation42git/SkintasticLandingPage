@@ -2,7 +2,15 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { PRICES_FROM_APP, formatAmount, formatBaseDate, loadPrices, type PriceInfo } from "@/config/prices";
+import {
+  PRICES_FROM_APP,
+  formatAmount,
+  formatBaseDate,
+  loadLocations,
+  loadPrices,
+  type ApiLocation,
+  type PriceInfo,
+} from "@/config/prices";
 
 type Prices = Map<string, PriceInfo> | null;
 
@@ -51,6 +59,37 @@ export function BaseLine({ code, className }: { code: string; className?: string
   const t = useTranslations("prices");
   const { info } = usePrice(code);
   if (!info || info.baseCents === null || info.baseDate === null) return null;
+  return (
+    <span className={className}>
+      {t("base", { date: formatBaseDate(info.baseDate, locale), amount: formatAmount(info.baseCents, locale) })}
+    </span>
+  );
+}
+
+/**
+ * The partner's studios with their prices (see config/prices.ts). `undefined` while reading or with the switch off;
+ * then null when the read failed, else the list.
+ */
+export function useLocations(): ApiLocation[] | null | undefined {
+  const [locations, setLocations] = useState<ApiLocation[] | null | undefined>(undefined);
+  useEffect(() => {
+    if (!PRICES_FROM_APP) return;
+    let cancelled = false;
+    loadLocations().then((loaded) => {
+      if (!cancelled) setLocations(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return locations;
+}
+
+/** "Bazna cijena: 119,90 €" from one studio's price data (the Arena opening offers). */
+export function StudioBaseLine({ info, className }: { info: PriceInfo; className?: string }) {
+  const locale = useLocale();
+  const t = useTranslations("prices");
+  if (info.baseCents === null || info.baseDate === null) return null;
   return (
     <span className={className}>
       {t("base", { date: formatBaseDate(info.baseDate, locale), amount: formatAmount(info.baseCents, locale) })}

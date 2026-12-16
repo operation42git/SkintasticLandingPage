@@ -32,19 +32,21 @@ type BookButtonProps = {
   placement: BookPlacement;
   centar?: string;
   usluga?: string;
+  /** The link's own utm keys; the visitor's own campaign keys win (config/booking.ts). */
+  utm?: Readonly<Record<string, string>>;
   className?: string;
   /** The link element, for a view event (Offers). */
   anchorRef?: Ref<HTMLAnchorElement>;
   children: React.ReactNode;
 };
 
-export function BookButton({ placement, centar, usluga, className, anchorRef, children }: BookButtonProps) {
+export function BookButton({ placement, centar, usluga, utm, className, anchorRef, children }: BookButtonProps) {
   const consent = useLinkConsent();
-  const [href, setHref] = useState(() => buildBookingHref({ centar, usluga }));
+  const [href, setHref] = useState(() => buildBookingHref({ centar, usluga, utm }));
 
   useEffect(() => {
-    setHref(buildBookingHref({ centar, usluga }, window.location.search, consent));
-  }, [centar, usluga, consent]);
+    setHref(buildBookingHref({ centar, usluga, utm }, window.location.search, consent));
+  }, [centar, usluga, utm, consent]);
 
   return (
     <a ref={anchorRef} href={href} className={className} onClick={() => track(bookClick(placement, centar))}>

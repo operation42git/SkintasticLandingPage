@@ -182,6 +182,25 @@
         "cta": "Book your first treatment →"
       }
     },
+    "opening": {
+      "label": "skintastic Arena opening",
+      "heroLink": "skintastic Arena opening: offers for new clients\u00a0↓",
+      "condition": "For clients who haven't been to skintastic yet and have no appointment booked; first treatment only.",
+      "studio": "skintastic Arena",
+      "newClients": "For new clients",
+      "offers": {
+        "supergirl": {
+          "name": "Supergirl package",
+          "when": "First week · 4–10 Jan 2027",
+          "price": "€1"
+        },
+        "pazusi": {
+          "name": "Underarms, first treatment",
+          "when": "All of January · until 31 Jan 2027",
+          "price": "Free"
+        }
+      }
+    },
     "treatments": {
       "label": "Treatments and prices",
       "title": "Find your treatment",

@@ -114,6 +114,15 @@
 .v2 .opc .pc { font-family: var(--disp); font-weight: 300; font-style: italic; font-size: 30px; line-height: 1; white-space: nowrap; }
 .v2 .opc .ar { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--v2-ink); display: grid; place-items: center; font-size: 17px; }
 
+/* 3b Otvorenje skintastic Arena (until 31. 1. 2027.): a framed box under the hero, its rows like Povoljniji termini */
+.v2 .opn { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 0 44px; align-items: start; margin: 8px 0 56px; padding: 22px 32px; border: 1.5px solid var(--v2-rust); border-radius: 14px; background: #f7efe6; }
+.v2 .opt { display: flex; flex-direction: column; gap: 12px; padding-top: 22px; }
+.v2 .opt h2 { margin: 0; font-family: var(--body); line-height: 1.5; }
+.v2 .opt p { margin: 0; font-size: 15.5px; color: var(--v2-ink); max-width: 420px; }
+.v2 .opr .of .wl.ws { color: var(--v2-dusk); }
+.v2 .opr .of .bz { display: block; margin-top: 6px; }
+.v2 .hol { font-size: 15px; }
+
 /* 5 Kako izgleda tretman */
 .v2 .st3 { display: grid; grid-template-columns: 0.9fr 1fr 1fr 1fr; gap: 0 28px; padding-block: 56px; }
 .v2 .st3 > .k { color: var(--v2-ink); padding-top: 14px; font-family: var(--body); font-weight: 600; letter-spacing: 0.24em; font-size: 11.5px; line-height: 1.55; }
@@ -283,6 +292,8 @@
   .v2 .otx { padding-block: 8px 20px; }
   .v2 .orows { border-left: 0; padding-left: 0; border-top: 1px solid var(--v2-stone); padding-bottom: 28px; }
   .v2 .of { grid-template-columns: 1fr auto; gap: 12px; }
+  .v2 .opt { padding-top: 0; }
+  .v2 .opn { grid-template-columns: 1fr; gap: 6px; margin: 0 0 40px; padding: 18px 18px 4px; }
   .v2 .of .when { font-size: 14.5px; gap: 8px; margin-top: 6px; }
   .v2 .of h3 { font-size: 24px; }
   .v2 .opc { padding-left: 14px; justify-self: start; }
