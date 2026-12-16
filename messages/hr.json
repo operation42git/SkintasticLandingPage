@@ -182,6 +182,25 @@
         "cta": "Rezerviraj prvi tretman →"
       }
     },
+    "opening": {
+      "label": "Otvorenje skintastic Arena",
+      "heroLink": "Otvorenje skintastic Arena: ponude za nove klijente\u00a0↓",
+      "condition": "Vrijedi za klijente koji još nisu bili u skintasticu i nemaju zakazan termin; samo prvi tretman.",
+      "studio": "skintastic Arena",
+      "newClients": "Za nove klijente",
+      "offers": {
+        "supergirl": {
+          "name": "Supergirl paket",
+          "when": "Prvi tjedan · 4.–10. 1. 2027.",
+          "price": "1 €"
+        },
+        "pazusi": {
+          "name": "Pazusi, prvi tretman",
+          "when": "Cijeli siječanj · do 31. 1. 2027.",
+          "price": "Gratis"
+        }
+      }
+    },
     "treatments": {
       "label": "Tretmani i cijene",
       "title": "Pronađi svoj tretman",

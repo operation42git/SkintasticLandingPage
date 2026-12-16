@@ -21,6 +21,7 @@ export type ConsentFlags = { readonly analytics: boolean; readonly ads: boolean 
 export type BookPlacement =
   | "header"
   | "hero"
+  | "opening"
   | "treatments"
   | "prices"
   | "offers"

@@ -20,7 +20,7 @@ export type PriceInfo = {
 };
 
 type ApiService = { code: string; priceCents: number; baseAmountCents: number | null; baseDate: string | null };
-type ApiLocation = { slug: string; services: ApiService[] };
+export type ApiLocation = { slug: string; services: ApiService[] };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -38,7 +38,9 @@ function isService(value: unknown): value is ApiService {
 
 function isLocation(value: unknown): value is ApiLocation {
   const l = value as ApiLocation;
-  return typeof l === "object" && l !== null && Array.isArray(l.services) && l.services.every(isService);
+  return (
+    typeof l === "object" && l !== null && typeof l.slug === "string" && Array.isArray(l.services) && l.services.every(isService)
+  );
 }
 
 /** Per code: the lowest price across studios and that studio's base (on a tie, the studio that has a base). */
@@ -61,8 +63,8 @@ export function lowestPrices(locations: ApiLocation[]): Map<string, PriceInfo> {
   return prices;
 }
 
-/** The prices by catalogue code, or null when the read is skipped or fails (one console warning). */
-export async function fetchPrices(): Promise<Map<string, PriceInfo> | null> {
+/** The partner's studios with their prices, or null when the read is skipped or fails (one console warning). */
+export async function fetchLocations(): Promise<ApiLocation[] | null> {
   const slug = partnerSlug();
   if (!slug) {
     console.warn("Cijene: NEXT_PUBLIC_BOOKING_URL names no partner ({origin}/{partner} or {origin}/book/f/{partner}), prices not read");
@@ -80,19 +82,44 @@ export async function fetchPrices(): Promise<Map<string, PriceInfo> | null> {
       console.warn(`Cijene: ${url} failed (malformed)`);
       return null;
     }
-    return lowestPrices(locations);
+    return locations;
   } catch {
     console.warn(`Cijene: ${url} failed (network)`);
     return null;
   }
 }
 
+/** The prices by catalogue code (lowest across studios), or null when the read is skipped or fails. */
+export async function fetchPrices(): Promise<Map<string, PriceInfo> | null> {
+  const locations = await loadLocations();
+  return locations ? lowestPrices(locations) : null;
+}
+
+let readLocations: Promise<ApiLocation[] | null> | null = null;
 let read: Promise<Map<string, PriceInfo> | null> | null = null;
+
+/** One read of the app per page load, shared by both designs and the Arena opening offers. */
+export function loadLocations(): Promise<ApiLocation[] | null> {
+  if (!readLocations) readLocations = fetchLocations();
+  return readLocations;
+}
 
 /** One read per page load, shared by both designs. */
 export function loadPrices(): Promise<Map<string, PriceInfo> | null> {
   if (!read) read = fetchPrices();
   return read;
+}
+
+/** One studio's price and bazna cijena for a code; null when the studio or the code is missing. */
+export function priceAt(locations: ApiLocation[], studio: string, code: string): PriceInfo | null {
+  const service = locations.find((location) => location.slug === studio)?.services.find((s) => s.code === code);
+  if (!service) return null;
+  const base = service.baseAmountCents !== null && service.baseDate !== null;
+  return {
+    cents: service.priceCents,
+    baseCents: base ? service.baseAmountCents : null,
+    baseDate: base ? service.baseDate : null,
+  };
 }
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

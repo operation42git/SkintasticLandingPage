@@ -8,6 +8,7 @@ import { visibleHeroOffers } from "@/config/hero-offers";
 import { BookButton } from "@/components/ui/BookButton";
 import { BaseLine, PriceAmount, usePrice } from "@/components/ui/Price";
 import { useViewEvent } from "@/components/legal/TagManager";
+import { OPENING } from "@/lib/opening";
 import { offerView } from "@/lib/tracking";
 
 /** The hero's right side: the video, the poster alone for reduced motion, or a linen block until the file is given. */
@@ -52,7 +53,8 @@ function HeroPrice({ code, typed }: { code: string; typed: string }) {
   );
 }
 
-export function Hero() {
+/** `opening`: the Arena opening box is on the page, so the hero links down to it. */
+export function Hero({ opening = false }: { opening?: boolean }) {
   const t = useTranslations("v2");
   // The first offer still running, and only if the new design has texts for it.
   const offer = visibleHeroOffers()[0];
@@ -85,6 +87,11 @@ export function Hero() {
                 </BookButton>
               </div>
             </div>
+          ) : null}
+          {opening ? (
+            <a className="lnk2 hol" href={`#${OPENING.anchor}`}>
+              {t("opening.heroLink")}
+            </a>
           ) : null}
           <ul className="trust">
             {facts.map((fact) => (
