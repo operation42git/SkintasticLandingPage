@@ -27,8 +27,8 @@ export function useOpening(): OpeningRow[] {
   });
 }
 
-/** One offer: a booking link to Arena with the service pre-selected, sending offer_view once in view. */
-function OpeningOfferRow({ row }: { row: OpeningRow }) {
+/** One offer card: a booking link to Arena with the service pre-selected, sending offer_view once in view. */
+function OpeningCard({ row }: { row: OpeningRow }) {
   const t = useTranslations("v2.opening");
   const link = useRef<HTMLAnchorElement>(null);
   const { offer, info } = row;
@@ -41,26 +41,22 @@ function OpeningOfferRow({ row }: { row: OpeningRow }) {
       centar={OPENING.centar}
       usluga={offer.code}
       utm={utm}
-      className="of"
+      className="opc2"
     >
-      <div>
-        <h3>{t(`offers.${offer.id}.name`)}</h3>
-        <div className="wl ws">{t("studio")}</div>
-        <div className="wl ws">{t("newClients")}</div>
-        <div className="wl">{t(`offers.${offer.id}.when`)}</div>
-        <StudioBaseLine info={info} className="bz" />
-      </div>
-      <span className="opc">
-        <span className="pc">{t(`offers.${offer.id}.price`)}</span>
-        <span className="ar" aria-hidden="true">
-          →
-        </span>
-      </span>
+      <span className="opd">{t(`offers.${offer.id}.when`)}</span>
+      <h3>{t(`offers.${offer.id}.name`)}</h3>
+      <span className="opw">{t("newClients")}</span>
+      <span className="opp">{t(`offers.${offer.id}.price`)}</span>
+      <StudioBaseLine info={info} className="bz" />
+      <span className="btn">{t("cta")}</span>
     </BookButton>
   );
 }
 
-/** "Otvorenje skintastic Arena": a framed box under the hero, at #otvorenje-arena, until 31. 1. 2027. */
+/**
+ * "Otvorenje skintastic Arena" under the hero, at #otvorenje-arena, until 31. 1. 2027.: a heading, one card per offer
+ * with a large price and its own button, and who may use them as a footnote (Ivan, 2026-12-16).
+ */
 export function Opening({ rows }: { rows: OpeningRow[] }) {
   const t = useTranslations("v2.opening");
   const section = useRef<HTMLElement>(null);
@@ -78,17 +74,19 @@ export function Opening({ rows }: { rows: OpeningRow[] }) {
   return (
     <div className="wrap">
       <section className="opn" id={OPENING.anchor} ref={section} aria-labelledby={`${OPENING.anchor}-title`}>
-        <div className="opt">
-          <h2 className="k ko" id={`${OPENING.anchor}-title`}>
-            {t("label")}
+        <div className="oph">
+          <span className="k ko">{t("kicker")}</span>
+          <h2 id={`${OPENING.anchor}-title`}>
+            {t("title")} <em>{t("titleItalic")}</em>
           </h2>
-          <p>{t("condition")}</p>
+          <p>{t("intro")}</p>
         </div>
-        <div className="opr">
+        <div className="opcs">
           {rows.map((row) => (
-            <OpeningOfferRow key={row.offer.id} row={row} />
+            <OpeningCard key={row.offer.id} row={row} />
           ))}
         </div>
+        <p className="opf">{t("footnote")}</p>
       </section>
     </div>
   );
