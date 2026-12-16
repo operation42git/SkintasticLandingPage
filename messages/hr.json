@@ -183,20 +183,23 @@
       }
     },
     "opening": {
-      "label": "Otvorenje skintastic Arena",
-      "heroLink": "Otvorenje skintastic Arena: ponude za nove klijente\u00a0↓",
-      "condition": "Vrijedi za klijente koji još nisu bili u skintasticu i nemaju zakazan termin; samo prvi tretman.",
-      "studio": "skintastic Arena",
-      "newClients": "Za nove klijente",
+      "kicker": "Novo · Jaruščica 9b · od 4. 1. 2027.",
+      "title": "Otvorenje",
+      "titleItalic": "skintastic Arena",
+      "intro": "Dvije ponude dobrodošlice za nove klijente*, samo u Areni.",
+      "heroLink": "Otvorenje skintastic Arena: ponude za nove klijente ↓",
+      "newClients": "Za nove klijente*",
+      "cta": "Rezerviraj u Areni →",
+      "footnote": "* Za klijente koji još nisu bili u skintasticu i nemaju zakazan termin. Vrijedi samo za prvi tretman, u skintastic Areni.",
       "offers": {
         "supergirl": {
+          "when": "Prvi tjedan · 4.–10. 1.",
           "name": "Supergirl paket",
-          "when": "Prvi tjedan · 4.–10. 1. 2027.",
           "price": "1 €"
         },
         "pazusi": {
+          "when": "Cijeli siječanj · do 31. 1.",
           "name": "Pazusi, prvi tretman",
-          "when": "Cijeli siječanj · do 31. 1. 2027.",
           "price": "Gratis"
         }
       }

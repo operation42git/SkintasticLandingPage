@@ -183,20 +183,23 @@
       }
     },
     "opening": {
-      "label": "skintastic Arena opening",
-      "heroLink": "skintastic Arena opening: offers for new clients\u00a0↓",
-      "condition": "For clients who haven't been to skintastic yet and have no appointment booked; first treatment only.",
-      "studio": "skintastic Arena",
-      "newClients": "For new clients",
+      "kicker": "New · Jaruščica 9b · from 4 Jan 2027",
+      "title": "Welcome to",
+      "titleItalic": "skintastic Arena",
+      "intro": "Two welcome offers for new clients*, only at Arena.",
+      "heroLink": "skintastic Arena opening: offers for new clients ↓",
+      "newClients": "For new clients*",
+      "cta": "Book at Arena →",
+      "footnote": "* For clients who haven't been to skintastic yet and have no appointment booked. First treatment only, at skintastic Arena.",
       "offers": {
         "supergirl": {
+          "when": "First week · 4–10 Jan",
           "name": "Supergirl package",
-          "when": "First week · 4–10 Jan 2027",
           "price": "€1"
         },
         "pazusi": {
+          "when": "All of January · until 31 Jan",
           "name": "Underarms, first treatment",
-          "when": "All of January · until 31 Jan 2027",
           "price": "Free"
         }
       }

@@ -114,13 +114,19 @@
 .v2 .opc .pc { font-family: var(--disp); font-weight: 300; font-style: italic; font-size: 30px; line-height: 1; white-space: nowrap; }
 .v2 .opc .ar { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--v2-ink); display: grid; place-items: center; font-size: 17px; }
 
-/* 3b Otvorenje skintastic Arena (until 31. 1. 2027.): a framed box under the hero, its rows like Povoljniji termini */
-.v2 .opn { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 0 44px; align-items: start; margin: 8px 0 56px; padding: 22px 32px; border: 1.5px solid var(--v2-rust); border-radius: 14px; background: #f7efe6; }
-.v2 .opt { display: flex; flex-direction: column; gap: 12px; padding-top: 22px; }
-.v2 .opt h2 { margin: 0; font-family: var(--body); line-height: 1.5; }
-.v2 .opt p { margin: 0; font-size: 15.5px; color: var(--v2-ink); max-width: 420px; }
-.v2 .opr .of .wl.ws { color: var(--v2-dusk); }
-.v2 .opr .of .bz { display: block; margin-top: 6px; }
+/* 3b Otvorenje skintastic Arena (until 31. 1. 2027.): heading, one card per offer with a large price, footnote */
+.v2 .opn { margin: 16px 0 72px; }
+.v2 .oph { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.v2 .oph p { margin: 0; font-size: 18px; max-width: 560px; }
+.v2 .opcs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.v2 .opc2 { display: flex; flex-direction: column; gap: 6px; padding: 26px 28px 24px; border: 1.5px solid var(--v2-rust); border-radius: 16px; background: #f7efe6; color: var(--v2-ink); text-decoration: none; }
+.v2 .opd { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--v2-rust); }
+.v2 .opc2 h3 { font-size: 30px; margin-top: 6px; }
+.v2 .opw { font-size: 15px; color: var(--v2-dusk); }
+.v2 .opp { font-family: var(--disp); font-style: italic; font-weight: 300; font-size: 76px; line-height: 1; margin: 10px 0 2px; }
+.v2 .opc2 .bz { font-size: 13.5px; }
+.v2 .opc2 .btn { align-self: flex-start; margin-top: 16px; }
+.v2 .opf { margin: 16px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--v2-taupe); }
 .v2 .hol { font-size: 15px; }
 
 /* 5 Kako izgleda tretman */
@@ -292,8 +298,15 @@
   .v2 .otx { padding-block: 8px 20px; }
   .v2 .orows { border-left: 0; padding-left: 0; border-top: 1px solid var(--v2-stone); padding-bottom: 28px; }
   .v2 .of { grid-template-columns: 1fr auto; gap: 12px; }
-  .v2 .opt { padding-top: 0; }
-  .v2 .opn { grid-template-columns: 1fr; gap: 6px; margin: 0 0 40px; padding: 18px 18px 4px; }
+  .v2 .opn { margin: 0 0 48px; }
+  .v2 .oph { margin-bottom: 20px; }
+  .v2 .oph h2 { font-size: 38px; }
+  .v2 .oph p { font-size: 16.5px; }
+  .v2 .opcs { grid-template-columns: 1fr; gap: 14px; }
+  .v2 .opc2 { padding: 22px 20px 20px; }
+  .v2 .opc2 h3 { font-size: 26px; }
+  .v2 .opp { font-size: 64px; }
+  .v2 .opc2 .btn { align-self: stretch; justify-content: center; }
   .v2 .of .when { font-size: 14.5px; gap: 8px; margin-top: 6px; }
   .v2 .of h3 { font-size: 24px; }
   .v2 .opc { padding-left: 14px; justify-self: start; }
