@@ -7,8 +7,9 @@ import { CONSENT_UPDATED_EVENT, getConsent } from "@/lib/consent";
 import { createTagManager, type TrackEvent } from "@/lib/tracking";
 
 /**
- * Loads Google Tag Manager after analytics or ads consent and pushes the landing's events (brief landing-gtm-events;
- * the rules are in src/lib/tracking.ts). Mounted once in the layout.
+ * Loads Google Tag Manager on page open with consent denied (advanced consent mode), sends the visitor's choice and
+ * pushes the landing's events (brief landing-gtm-events; the rules are in src/lib/tracking.ts). Mounted once in the
+ * layout.
  */
 
 declare global {
@@ -51,8 +52,8 @@ function trackOnce(key: string, event: TrackEvent): boolean {
 }
 
 /**
- * Sends `event` once per page view when the element is at least half in view. Before consent nothing is sent or
- * remembered, so a visitor who allows analytics later still counts the section when it shows again.
+ * Sends `event` once per page view when the element is at least half in view, with or without consent (Google's tags
+ * send it cookieless without consent). Nothing is sent when no container id is set.
  */
 export function useViewEvent(ref: RefObject<Element | null>, key: string, event: TrackEvent | null): void {
   const name = event ? JSON.stringify(event) : "";

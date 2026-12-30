@@ -85,10 +85,20 @@ function DatenschutzHR() {
 
         <h3 className="font-semibold text-[#1a1516]">Analitika i oglasi</h3>
         <p>
-          Uz vašu privolu koristimo Google Tag Manager, Google Analytics i Google Ads kako bismo
-          razumjeli kako se stranica koristi i mjerili uspješnost oglasa. Ti se alati učitavaju tek
-          nakon što u postavkama kolačića dopustite Analitiku ili Oglase. Bez privole ne šaljemo
-          nikakve podatke Googleu.
+          Koristimo Google Tag Manager, Google Analytics i Google Ads kako bismo razumjeli kako se
+          stranica koristi i mjerili uspješnost oglasa.
+        </p>
+        <p>
+          <strong>Google način privole (napredni).</strong> Na našoj web stranici i stranicama za
+          rezervaciju koristimo Googleov način privole. Googleove oznake (Google Analytics, Google
+          Ads) učitavaju se pri otvaranju stranice. Dok ne date pristanak, one ne spremaju i ne čitaju
+          kolačiće na vašem uređaju, nego Googleu šalju anonimne signale bez kolačića: da je stranica
+          posjećena, vrijeme, vrstu preglednika i uređaja te stanje vašeg pristanka. Google iz IP
+          adrese određuje približnu lokaciju (državu) i, prema vlastitim navodima, IP adresu ne
+          pohranjuje. Iz tih signala Google procjenjuje uspješnost oglasa bez prepoznavanja
+          pojedinog posjetitelja. Meta (Facebook, Instagram) ne dobiva nikakve podatke dok ne
+          dopustite kolačiće za oglase. Izbor možete promijeniti bilo kada putem „Postavke kolačića”
+          na dnu stranice.
         </p>
 
         <h3 className="font-semibold text-[#1a1516]">IT sigurnost</h3>
@@ -152,9 +162,16 @@ function DatenschutzHR() {
 
       <Section title="Primatelji">
         <p>
-          Uz vašu privolu podaci o korištenju stranice prenose se društvu Google Ireland Ltd.
-          (Gordon House, Barrow Street, Dublin 4, Irska). Pritom je moguć prijenos u SAD; Google je
-          certificiran prema okviru EU-SAD za privatnost podataka (Data Privacy Framework).
+          Podaci o korištenju stranice prenose se društvu Google Ireland Ltd. (Gordon House, Barrow
+          Street, Dublin 4, Irska): bez vaše privole samo anonimni signali bez kolačića (vidi
+          „Analitika i oglasi”), uz vašu privolu i podaci iz kolačića. Pritom je moguć prijenos u
+          SAD; Google je certificiran prema okviru EU-SAD za privatnost podataka (Data Privacy
+          Framework).
+        </p>
+        <p>
+          Samo uz vašu privolu za Oglase podaci se prenose i društvu Meta Platforms Ireland Ltd.
+          (Merrion Road, Dublin 4, Irska) za oglase na Facebooku i Instagramu. Pritom je moguć
+          prijenos u SAD; Meta je certificirana prema istom okviru.
         </p>
       </Section>
 
@@ -164,7 +181,9 @@ function DatenschutzHR() {
           Obrada podataka (rezervacijsko sredstvo) provodi se na temelju čl. 6. st. 1. lit. b)
           GDPR-a (ispunjenje ugovora). Analitički i oglasni alati koriste se isključivo na temelju
           vaše privole (čl. 6. st. 1. lit. a) GDPR-a), koju možete povući u bilo kojem trenutku bez
-          utjecaja na zakonitost obrade prije povlačenja. IT sigurnosne mjere temelje se
+          utjecaja na zakonitost obrade prije povlačenja. Anonimni signali bez kolačića koje
+          Googleove oznake šalju prije privole temelje se na našem legitimnom interesu za mjerenje
+          uspješnosti oglasa (čl. 6. st. 1. lit. f) GDPR-a). IT sigurnosne mjere temelje se
           također na čl. 6. st. 1. lit. f) GDPR-a.
         </p>
       </Section>
@@ -234,10 +253,20 @@ function DatenschutzDE() {
 
         <h3 className="font-semibold text-[#1a1516]">Analyse und Werbung</h3>
         <p>
-          Mit Ihrer Einwilligung verwenden wir Google Tag Manager, Google Analytics und Google Ads,
-          um zu verstehen, wie die Website genutzt wird, und um den Erfolg von Anzeigen zu messen.
-          Diese Dienste werden erst geladen, nachdem Sie in den Cookie-Einstellungen Analyse oder
-          Werbung erlaubt haben. Ohne Einwilligung werden keine Daten an Google übermittelt.
+          Wir verwenden Google Tag Manager, Google Analytics und Google Ads, um zu verstehen, wie
+          die Website genutzt wird, und um den Erfolg von Anzeigen zu messen.
+        </p>
+        <p>
+          <strong>Google-Einwilligungsmodus (erweitert).</strong> Auf unserer Website und unseren
+          Buchungsseiten verwenden wir den Einwilligungsmodus von Google. Die Google-Tags (Google
+          Analytics, Google Ads) werden beim Öffnen der Seite geladen. Solange Sie nicht einwilligen,
+          speichern und lesen sie keine Cookies auf Ihrem Gerät, sondern senden Google nur anonyme
+          Signale ohne Cookies: dass die Seite besucht wurde, die Uhrzeit, den Browser- und
+          Gerätetyp sowie den Stand Ihrer Einwilligung. Google ermittelt aus der IP-Adresse den
+          ungefähren Standort (Land) und speichert die IP-Adresse nach eigenen Angaben nicht. Aus
+          diesen Signalen schätzt Google den Erfolg von Anzeigen, ohne einzelne Besucher zu
+          erkennen. Meta (Facebook, Instagram) erhält keine Daten, bis Sie Werbe-Cookies erlauben.
+          Ihre Wahl können Sie jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern.
         </p>
 
         <h3 className="font-semibold text-[#1a1516]">IT-Sicherheit</h3>
@@ -303,9 +332,17 @@ function DatenschutzDE() {
 
       <Section title="Empfänger">
         <p>
-          Mit Ihrer Einwilligung werden Daten zur Nutzung der Website an Google Ireland Ltd. (Gordon
-          House, Barrow Street, Dublin 4, Irland) übermittelt. Dabei ist eine Übermittlung in die
-          USA möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert.
+          Daten zur Nutzung der Website werden an Google Ireland Ltd. (Gordon House, Barrow Street,
+          Dublin 4, Irland) übermittelt: ohne Ihre Einwilligung nur anonyme Signale ohne Cookies
+          (siehe „Analyse und Werbung“), mit Ihrer Einwilligung auch Daten aus Cookies. Dabei ist
+          eine Übermittlung in die USA möglich; Google ist nach dem EU-US Data Privacy Framework
+          zertifiziert.
+        </p>
+        <p>
+          Nur mit Ihrer Einwilligung für Werbung werden Daten auch an Meta Platforms Ireland Ltd.
+          (Merrion Road, Dublin 4, Irland) für Anzeigen auf Facebook und Instagram übermittelt.
+          Dabei ist eine Übermittlung in die USA möglich; Meta ist nach demselben Rahmen
+          zertifiziert.
         </p>
       </Section>
 
@@ -316,7 +353,9 @@ function DatenschutzDE() {
           Grundlage des Art. 6 Abs. 1 lit. b) DSGVO (Vertragserfüllungszwecke). Analyse- und
           Werbedienste werden ausschließlich auf Grundlage Ihrer Einwilligung eingesetzt (Art. 6
           Abs. 1 lit. a) DSGVO), die Sie jederzeit widerrufen können, ohne dass die Rechtmäßigkeit
-          der bis dahin erfolgten Verarbeitung berührt wird. Der Einsatz von IT-Datensicherheitsmaßnahmen
+          der bis dahin erfolgten Verarbeitung berührt wird. Die anonymen Signale ohne Cookies, die
+          die Google-Tags vor der Einwilligung senden, beruhen auf unserem berechtigten Interesse an
+          der Messung des Anzeigenerfolgs (Art. 6 Abs. 1 lit. f) DSGVO). Der Einsatz von IT-Datensicherheitsmaßnahmen
           erfolgt ebenfalls auf Grundlage des Art. 6 Abs. 1 lit. f) DSGVO.
         </p>
       </Section>

@@ -245,7 +245,8 @@ export function CookieConsent() {
           <h2 id="cc-settings-title" className="mb-1.5 text-lg font-bold">
             {t("settingsTitle")}
           </h2>
-          <p className="mb-3 text-[14.5px] text-[#5a5050]">{t("settingsIntro")}</p>
+          <p className="mb-2 text-[14.5px] text-[#5a5050]">{t("settingsIntro")}</p>
+          <p className="mb-3 text-[13.5px] leading-relaxed text-[#5a5050]">{t("settingsGoogle")}</p>
 
           <div className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 border-t border-[#e8e4de] py-3">
             <b className="text-[15px]">{t("categories.necessary.title")}</b>

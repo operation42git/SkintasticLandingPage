@@ -9,7 +9,7 @@ import { configureConsent } from "@/lib/consent";
 export const CONSENT_GENERATION = 1;
 
 /** `YYYY-MM-DD.N`: the banner text's date and a counter, sent with every logged choice (ADR-0068 point 3). */
-export const BANNER_VERSION = "2026-11-27.1";
+export const BANNER_VERSION = "2026-12-30.1";
 
 /** The booking app serves its API on its own origin, under /api (as the offers and prices reads). */
 export const CONSENT_LOG_URL = `${new URL(BOOKING_URL).origin}/api/public/consent-log`;
